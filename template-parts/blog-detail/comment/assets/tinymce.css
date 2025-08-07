@@ -1,0 +1,44 @@
+* {
+	font-family: "SVN-Gotham", sans-serif !important;
+}
+html {
+	font-size: 1vw;
+}
+body {
+	font-size: 0.875rem;
+	line-height: 1.5;
+	color: #393939 !important;
+	margin: 0;
+	padding: 0.75rem 1rem 0.75rem 0.75rem;
+	border-radius: 2rem !important;
+	border: none !important;
+	background: #f7f7f7 !important;
+}
+body::before {
+	margin-left: 0.75rem;
+	color: var(--Text-Text-Grey-Disable, rgba(0, 18, 36, 0.38)) !important;
+	font-size: 0.875rem;
+	font-style: normal;
+	font-weight: 450;
+	line-height: 160%; /* 1.4rem */
+	letter-spacing: -0.02725rem;
+}
+p {
+	margin: 0 0 0.5rem 0;
+}
+p:last-child {
+	margin-bottom: 0;
+}
+
+@media (max-width: 639.98px) {
+	body {
+		padding: var(--Padding-Small, 0.75rem) var(--Padding-Medium, 1rem);
+	}
+	body::before {
+		font-size: 0.75rem;
+		font-style: normal;
+		font-weight: 450;
+		line-height: 140%; /* 1.05rem */
+		letter-spacing: -0.0225rem;
+	}
+}

@@ -96,6 +96,20 @@ class CustomOption extends HTMLElement {
 
         // Add click event listener
         this.addEventListener("click", this._handleClick.bind(this));
+
+        // Tự động chọn option nếu dropdown có value
+        const initialValue = this.getAttribute("value");
+        if (initialValue) {
+            // Đợi slot được gắn option
+            requestAnimationFrame(() => {
+                const options = this.querySelectorAll("custom-option");
+                options.forEach((option) => {
+                    if (option.getAttribute("value") === initialValue) {
+                        this._selectOption(option);
+                    }
+                });
+            });
+        }
     }
 
     _handleClick(event) {
@@ -154,6 +168,9 @@ class CustomDropdown extends HTMLElement {
       }
       
       .dropdown-trigger {
+        box-sizing: border-box;
+        width: var(--dropdown-trigger-width, 100%);
+        height: var(--dropdown-trigger-height, auto);
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -314,6 +331,12 @@ class CustomDropdown extends HTMLElement {
         this._handleOptionSelected = this._handleOptionSelected.bind(this);
         this._handleClickOutside = this._handleClickOutside.bind(this);
         this._handleKeyDown = this._handleKeyDown.bind(this);
+
+        // ==== INPUT HIDDEN để submit form ====
+        this._hiddenInput = document.createElement("input");
+        this._hiddenInput.type = "hidden";
+        this._hiddenInput.name = this.getAttribute("name") || "";
+        this.appendChild(this._hiddenInput); // ⚠️ Gắn ra light DOM
     }
 
     connectedCallback() {
@@ -399,6 +422,7 @@ class CustomDropdown extends HTMLElement {
 
         // Update the value
         this._value = option.value;
+        this._hiddenInput.value = option.value || ""; // Cập nhật giá trị input hidden
 
         // Update the selected content
         this._updateSelectedContent(option.htmlContent);
@@ -533,6 +557,32 @@ class CustomDropdown extends HTMLElement {
                 this._selectedOption = null;
             }
             this._resetSelectedContent();
+        }
+    }
+
+    get name() {
+        return this.getAttribute("name");
+    }
+
+    set name(newName) {
+        this.setAttribute("name", newName);
+        if (this._hiddenInput) {
+            this._hiddenInput.name = newName;
+        }
+    }
+
+    static get observedAttributes() {
+        return ["value"];
+    }
+
+    attributeChangedCallback(name, oldValue, newValue) {
+        if (name === "value" && oldValue !== newValue) {
+            const options = this.querySelectorAll("custom-option");
+            options.forEach((option) => {
+                if (option.getAttribute("value") === newValue) {
+                    this._selectOption(option);
+                }
+            });
         }
     }
 

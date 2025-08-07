@@ -1,14 +1,18 @@
-// import bannerHome from "../section-banner/assets/scripts.js";
-// bannerHome();
-import sectionCustomizedTrip from "../section-customized-trip/assets/scripts.js";
-import sectionDiscover from "../section-discover/assets/scripts.js";
-import FaqsAccordion from "../section-faqs/assets/scripts.js";
-import sectionHorizonVietnam from "../section-horizon-vietnam/assets/scripts.js";
-import sectionTestimonials2nd from "../section-testimonials-2nd/assets/scripts.js";
-import sectionTestimonials from "../section-testimonials/assets/scripts.js";
-sectionHorizonVietnam();
-sectionCustomizedTrip();
-sectionDiscover();
-sectionTestimonials();
-sectionTestimonials2nd();
-new FaqsAccordion("faqs");
+import { bannerHome } from "../section-banner/assets/scripts.js";
+import { sectionAboutUs } from "../section-about-us/assets/scripts.js";
+bannerHome();
+import { teachingHome, scrollEffect } from "../section-giao-an/assets/scripts.js";
+teachingHome();
+scrollEffect();
+
+import {targetHome} from "../section-chinh-phuc/assets/scripts.js";
+
+import {sectionNews} from "../section-news/assets/scripts.js"
+targetHome();
+sectionAboutUs();
+sectionNews();
+
+import { sectionMission } from "../section-su-menh/assets/scripts.js";
+sectionMission();
+
+

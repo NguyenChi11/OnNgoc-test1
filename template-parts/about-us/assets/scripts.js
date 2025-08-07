@@ -1,8 +1,12 @@
-import bannerComponent from "../../components/banner/assets/scripts.js";
-import sectionDiscover from "../../front-page/section-discover/assets/scripts.js";
-import sectionExpertsLocaux from "../../about-us/experts-locaux-section/assets/scripts.js";
-import sectionPresentationHorizon from "../../about-us/section-presentation-horizon/assets/scripts.js";
-bannerComponent();
-sectionDiscover();
-sectionExpertsLocaux();
-sectionPresentationHorizon();
+import { targetHome } from "../../front-page/section-chinh-phuc/assets/scripts.js";
+import { teacherAbout} from "../section-giang-vien/assets/script.js";
+import { initializeTeacherPopup } from "../section-giang-vien/assets/script.js"
+import { circularText } from "../section-doi-ngu/assets/scripts.js";
+import { sectionMission } from "../section-su-menh/assets/scripts.js";
+teacherAbout();
+targetHome();
+circularText();
+document.addEventListener("DOMContentLoaded", function () {
+    initializeTeacherPopup();
+    sectionMission();
+});

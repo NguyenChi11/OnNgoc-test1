@@ -1,0 +1,12 @@
+@import url("../../page-course/banner/assets/styles.css");
+@import url("../information/assets/styles.css");
+@import url("../certificate/assets/styles.css");
+@import url("../language/assets/styles.css");
+@import url("../demand/assets/styles.css");
+@import url("../roadmap/assets/styles.css");
+@import "../../components/faqs/assets/styles.css";
+@import "../../page-course/footer-form/assets/styles.css";
+
+.course-banner__title {
+    width: 34.125rem;
+}

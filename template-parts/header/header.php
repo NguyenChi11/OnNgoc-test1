@@ -1,125 +1,180 @@
 <?php
-$_CALL_ICON_ID = 17;
-$_ARROW_DOWN_ICON_ID = 16;
-$_MESSAGE_ICON_ID = 19;
-$_CLOSE_CIRCLE_ID = 18;
-$_DECO_ICON_ID = 24;
-$_STAR_ICON_ID = 25;
-$_CLOCK_ICON_ID = 26;
-$_AlLOW_HEADER_COLOR = is_singular('tours');
+$header_contact = get_field('header_contact', 'option');
+$header_contact_link = get_field('header_contact_link', 'option');
+$header_main_menu = get_field('header_main_menu', 'option');
+$header_submenu = get_field('header_submenu', 'option');
+$header_socials = get_field('header_socials', 'option');
+$header_slogan = get_field('header_slogan', 'option');
 
+$logo = $header_main_menu['logo'] ?? '';
+$menu_lv1 = $header_main_menu['menu_lv1'] ?? [];
+
+$transparent_page = is_page_template("opening-course-schedule-page.php") || is_page_template('blog-list.php') || is_category() || is_page_template('extends-page.php') ;
 ?>
-<header id="header" class="header <?= $_AlLOW_HEADER_COLOR ? 'header--color' : '' ?>">
-    <div class="header__top">
-        <div class="header__top-container">
-            <div class="header__contact">
-                <a href="tel:+84 888 789 346" class="header__contact-item">
-                    <?= wp_get_attachment_image($_CALL_ICON_ID, 'full') ?> +84 888 789 346 (Whatsapp)
-                </a>
-                <a href="mailto:helloasia@horizonvietnam.com" class="header__contact-item">
-                    <?= wp_get_attachment_image($_MESSAGE_ICON_ID, 'full') ?> helloasia@horizonvietnam.com
+
+<header data-transparent-top="<?= $transparent_page ? "true" : "false"; ?>" 
+		class="header site-header <?= $transparent_page ? "header--transparent":"" ?>">
+    <div class="site-header__top">
+        <?php if ($header_contact): ?>
+            <div class="site-header__contact">
+				<p class="site-header__contact-item">
+					<span class="site-header__text">
+						<?= $header_slogan ?? ""; ?>
+					</span>
+				</p>
+            </div>
+        <?php endif; ?>
+
+        <?php
+        $cta_url = $header_contact_link['url'] ?? '';
+        $cta_text = $header_contact_link['title'] ?? '';
+        $cta_target = $header_contact_link['target'] ?? '_self';
+        ?>
+        <?php if ($cta_url): ?>
+            <div class="site-header__cta">
+                <a href="<?= esc_url($cta_url) ?>" target="<?= esc_attr($cta_target) ?>" class="site-header__cta-button">
+                    <span class="site-header__text">
+                        <?= esc_html($cta_text) ?>
+                    </span>
+                    <?= wp_get_attachment_image(38, 'thumbnail', false, [
+                        'class' => 'site-header__icon',
+                    ]) ?>
                 </a>
             </div>
-        </div>
+        <?php endif; ?>
     </div>
 
-    <div class="header__main">
-        <div class="header__main-container">
-            <a href="<?= home_url() ?>" class="header__logo">
-                <img class="header__logo--white" src="/wp-content/uploads/2025/03/header-logo-white.png"
-                    alt="Horizon Vietnam Travel">
-                <img class="header__logo--color" src="/wp-content/uploads/2025/03/header-logo-color.png"
-                    alt="Horizon Vietnam Travel">
+    <div class="site-header__bottom">
+        <div class="site-header__logo">
+            <a href="<?= esc_url(site_url()) ?>" class="site-header__logo-link">
+                <?= wp_get_attachment_image($logo, 'medium', false, [
+                    'class' => 'site-header__logo-image',
+                ]) ?>
             </a>
-            <nav class="header__menu">
-                <ul class="header__menu-list">
-                    <li class="header__menu-item">
-                        <a class="pc-button-14-b-in header__menu-link" href="#">
-                            Circuit
-                            <?= wp_get_attachment_image($_ARROW_DOWN_ICON_ID, 'full') ?>
-                        </a>
-                        <div class="header__submenu">
-                            <div class="header__submenu-container">
-                                <?php
-                                for ($i = 1; $i <= 4; $i++):
-                                ?>
-                                <a class="header__submenu-card">
-                                    <img class="header__submenu-card-background"
-                                        src="/wp-content/uploads/2025/03/image.png" alt="">
-                                    <img class="header__submenu-card-foreground"
-                                        src="/wp-content/uploads/2025/03/Component-1062.png" alt="">
-                                    <span class="header__submenu-card-gradient"></span>
-                                    <span class="header__submenu-card-title pc-h4-32semi">Vietnam</span>
-                                </a>
-                                <?php endfor; ?>
-                                <button class="header__submenu-close">
-                                    <?= wp_get_attachment_image($_CLOSE_CIRCLE_ID, 'full') ?>
-                                </button>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="header__menu-item">
-                        <a class="pc-button-14-b-in header__menu-link" href="#">
-                            Destination
-                            <?= wp_get_attachment_image($_ARROW_DOWN_ICON_ID, 'full') ?>
-                        </a>
-                        <div class="header__submenu header__submenu--second">
-                            <div class="header__submenu-container">
-                                <div class="header__submenu-left">
-                                    <a class="pc-button-16-b header__submenu-left-link active" href="">Aventure</a>
-                                    <a class="pc-button-16-b header__submenu-left-link" href="">Lune De Miel Voyage</a>
-                                    <a class="pc-button-16-b header__submenu-left-link" href="">Voyage Culturel</a>
-                                    <a class="pc-button-16-b header__submenu-left-link" href="">Voyage De Charité</a>
-                                    <a class="pc-button-16-b header__submenu-left-link" href="">Parcourez tous les
-                                        circuits</a>
-                                </div>
-                                <div class="scroll-bar-hide header__submenu-right">
-                                    <?php for ($i = 1; $i <= 12; $i++): ?>
-                                    <div class="header__submenu-item">
-                                        <img class="header__submenu-card-background skeleton"
-                                            src="/wp-content/uploads/2025/03/IMG.png" alt="">
-                                        <span class="header__submenu-card-gradient"></span>
-                                        <div class="header__submenu-item-header">
-                                            <div class="header__submenu-item-header-left">
-                                                <?= wp_get_attachment_image($_CLOCK_ICON_ID, 'full') ?>
-                                                <span>Aventure</span>
-                                            </div>
-                                            <div class="header__submenu-item-header-right">
-                                                <span>5.0</span>
-                                                <?= wp_get_attachment_image($_STAR_ICON_ID, 'full') ?>
-                                            </div>
-                                        </div>
-                                        <div class="header__submenu-item-content">
-                                            <p class="header__submenu-item-title">Pure Évasion Visite</p>
-                                            <p class="header__submenu-item-date"><span class="date-day">13</span>
-                                                jours- <span class="date-night">10</span> nuits</p>
-                                            <p class="header__submenu-item-location">Hanoi, Ha Giang, Cat Ba
-                                                Island</p>
-                                            <p class="header__submenu-item-deco">
-                                                <span> Explorez maintenant</span>
-                                                <?= wp_get_attachment_image($_DECO_ICON_ID, 'full') ?>
+        </div>
+
+        <?php if ($menu_lv1): ?>
+            <nav class="site-header__nav">
+                <ul class="site-header__menu">
+                    <?php foreach ($menu_lv1 as $item):
+                        $link = $item['link'] ?? [];
+                        $link_url = $link['url'] ?? '';
+                        $link_title = $link['title'] ?? '';
+                        $link_target = $link['target'] ?? '_self';
+                        $menu_lv2 = $item['menu_lv2'] ?? [];
+                    ?>
+                        <li class="site-header__menu-item <?= $menu_lv2 ? 'site-header__menu-item--has-sub' : '' ?>">
+                            <a href="<?= esc_url($link_url) ?>" target="<?= esc_attr($link_target) ?>"
+                                class="site-header__menu-link">
+                                <span><?= esc_html($link_title) ?></span>
+                                <?php if ($menu_lv2): ?>
+                                    <?= wp_get_attachment_image(33, 'thumbnail', false, [
+                                        'class' => 'site-header__menu-icon',
+                                    ]) ?>
+                                <?php endif; ?>
+                            </a>
+
+                            <?php if ($menu_lv2):
+                                $title = $item['title'] ?? '';
+                                $description = $item['description'] ?? '';
+                                $background = $item['background'] ?? '';
+                            ?>
+                                <div class="site-header__submenu">
+                                    <div class="site-header__submenu-inner">
+                                        <div class="site-header__submenu-info">
+                                            <p class="site-header__submenu-title">
+                                                <?= esc_html($title) ?>
+                                            </p>
+                                            <p class="site-header__submenu-desc">
+                                                <?= esc_html($description) ?>
                                             </p>
                                         </div>
+
+                                        <nav class="site-header__submenu-nav">
+                                            <ul class="site-header__submenu-list">
+                                                <?php foreach ($menu_lv2 as $submenu_item):
+                                                    $submenu_link = $submenu_item['link'] ?? [];
+                                                    $submenu_url = $submenu_link['url'] ?? '';
+                                                    $submenu_title = $submenu_link['title'] ?? '';
+                                                    $submenu_target = $submenu_link['target'] ?? '_self';
+                                                    $menu_lv3 = $submenu_item['menu_lv3'] ?? [];
+                                                ?>
+                                                    <li
+                                                        class="site-header__submenu-item <?= $menu_lv3 ? 'site-header__submenu-item--has-sub' : '' ?>">
+                                                        <a href="<?= esc_url($submenu_url) ?>" target="<?= esc_attr($submenu_target) ?>"
+                                                            class="site-header__submenu-link">
+                                                            <span><?= esc_html($submenu_title) ?></span>
+                                                            <?php if ($menu_lv3): ?>
+                                                                <?= wp_get_attachment_image(36, 'thumbnail') ?>
+                                                            <?php endif; ?>
+                                                        </a>
+
+                                                        <?php if ($menu_lv3): ?>
+                                                            <ul class="site-header__sub-submenu-list">
+                                                                <?php foreach ($menu_lv3 as $subsubmenu_item):
+                                                                    $sublink = $subsubmenu_item['link'] ?? [];
+                                                                    $sublink_url = $sublink['url'] ?? '';
+                                                                    $sublink_title = $sublink['title'] ?? '';
+                                                                    $sublink_target = $sublink['target'] ?? '_self';
+                                                                ?>
+                                                                    <li class="site-header__sub-submenu-item">
+                                                                        <a href="<?= esc_url($sublink_url) ?>"
+                                                                            target="<?= esc_attr($sublink_target) ?>">
+                                                                            <span><?= esc_html($sublink_title) ?></span>
+                                                                        </a>
+                                                                    </li>
+                                                                <?php endforeach; ?>
+                                                            </ul>
+                                                        <?php endif; ?>
+                                                    </li>
+                                                <?php endforeach; ?>
+
+                                                <li class="site-header__submenu-banner">
+                                                    <span
+                                                        class="site-header__submenu-banner-deco site-header__submenu-banner-deco--1"></span>
+                                                    <span
+                                                        class="site-header__submenu-banner-deco site-header__submenu-banner-deco--2"></span>
+                                                    <span
+                                                        class="site-header__submenu-banner-deco site-header__submenu-banner-deco--3"></span>
+                                                    <?= wp_get_attachment_image($background, 'large') ?>
+                                                </li>
+                                            </ul>
+                                        </nav>
                                     </div>
-                                    <?php endfor; ?>
+
+                                    <?php if ($header_submenu): ?>
+                                        <div class="site-header__submenu-contact">
+                                            <?php foreach ($header_submenu as $submenu_contact):
+                                                $sub_link = $submenu_contact['link'] ?? [];
+                                                $sub_link_url = $sub_link['url'] ?? '';
+                                                $sub_link_title = $sub_link['title'] ?? '';
+                                                $sub_link_target = $sub_link['target'] ?? '_self';
+                                            ?>
+                                                <a href="<?= esc_url($sub_link_url) ?>" target="<?= esc_attr($sub_link_target) ?>"
+                                                    class="site-header__submenu-contact-item">
+                                                    <span class="site-header__submenu-text">
+                                                        <?= esc_html($sub_link_title) ?>
+                                                    </span>
+                                                </a>
+                                            <?php endforeach; ?>
+                                        </div>
+                                    <?php endif; ?>
+                                    <?= wp_get_attachment_image(40, 'medium', false, [
+                                        'class' => 'site-header__submenu-background-left',
+                                    ]) ?>
                                 </div>
-                            </div>
-                            <button class="header__submenu-close">
-                                <?= wp_get_attachment_image($_CLOSE_CIRCLE_ID, 'full') ?>
-                            </button>
+                            <?php endif; ?>
+                        </li>
+                    <?php endforeach; ?>
+
+                    <li class="site-header__menu-item site-header__menu-item--search">
+                        <div id="trigger-search-header" class="site-header__menu-icon-link">
+                            <?= wp_get_attachment_image(34) ?>
                         </div>
                     </li>
-                    <li class="header__menu-item"><a class="pc-button-14-b-in header__menu-link" href="#">Info
-                            Pratique</a></li>
-                    <li class="header__menu-item"><a class="pc-button-14-b-in header__menu-link" href="#">Culture</a>
-                    </li>
-                    <li class="header__menu-item"><a class="pc-button-14-b-in header__menu-link" href="#">Qui
-                            Sommes-Nous</a></li>
+                    <div class="site-header__submenu-overlay"></div>
                 </ul>
             </nav>
-            <div class="header__button">
-                <a href="#" class="pc-button-16-b header__button--primary">Devis sur-mesure</a>
-            </div>
-        </div>
+        <?php endif; ?>
     </div>
 </header>

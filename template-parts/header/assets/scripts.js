@@ -6,8 +6,17 @@ class HandleHeaderToggleOnScroll {
 
     init() {
         this.handleScroll();
+        this.setInitState();
     }
-
+    setInitState() {
+        const scrollTop =
+            window.pageYOffset || document.documentElement.scrollTop;
+        if (scrollTop <= 0) {
+            this.header.classList.add("header--transparent");
+        } else {
+            this.header.classList.remove("header--transparent");
+        }
+    }
     handleScroll() {
         window.addEventListener("scroll", () => {
             const vh = Math.max(
@@ -24,7 +33,8 @@ class HandleHeaderToggleOnScroll {
                 document.body.classList.contains("single-tours");
 
             if (!isSingleTour) {
-                if (scrollTop <= vh) {
+                const seventyPercentVH = vh * 0.7;
+                if (scrollTop <= seventyPercentVH) {
                     this.header.classList.remove("header--color");
                 } else {
                     this.header.classList.add("header--color");
@@ -33,6 +43,11 @@ class HandleHeaderToggleOnScroll {
                 this.header.classList.add("header--color");
             }
 
+            if (document.documentElement.scrollTop <= 0) {
+                this.header.classList.add("header--transparent");
+            } else {
+                this.header.classList.remove("header--transparent");
+            }
             // Ẩn header khi scroll xuống và đã vượt quá viewport
             if (scrollTop > this.lastScrollTop && scrollTop > vh) {
                 this.header.classList.add("hide");
@@ -48,179 +63,210 @@ class HandleHeaderToggleOnScroll {
     }
 }
 
+function getClosestParent(el, selector) {
+    while (el && el !== document) {
+        if (el.matches(selector)) return el;
+        el = el.parentElement;
+    }
+    return null;
+}
+
+function resetAllSubmenus() {
+    // Lấy tất cả menu items có class active
+    const activeMenuItems = document.querySelectorAll(
+        ".header-mobile__menu-item.active, .header-mobile__submenu-item.active"
+    );
+
+    // Remove class active từ tất cả menu items
+    activeMenuItems.forEach((item) => {
+        item.classList.remove("active");
+    });
+}
+
 const handleHeaderToggleOnScroll = new HandleHeaderToggleOnScroll();
 handleHeaderToggleOnScroll.init();
 
-class HandleMenuHover {
-    constructor() {
-        this.headerItems = document.getElementsByClassName("header__menu-link");
-        this.headerSubmenus =
-            document.getElementsByClassName("header__submenu");
-        this.subMenuEl = [];
-    }
-    init() {
-        this.handleMouseover();
-        this.handleMouseleave();
-    }
-    handleMouseover() {
-        Array.from(this.headerItems).forEach((item) => {
-            const subMenu = item.nextElementSibling;
-            if (!subMenu) {
-                return;
-            }
-            this.subMenuEl.push(subMenu);
-            item.addEventListener("mouseover", () => {
-                if (subMenu) {
-                    this.subMenuEl.forEach((el) => {
-                        el.classList.remove("active");
-                    });
-                    Array.from(this.headerItems).forEach((el) => {
-                        el.classList.remove("active");
-                    });
+const headerMbToggleChildren = document.querySelectorAll(
+    ".header-mobile__menu-item--has-sub > a,.header-mobile__submenu-item--has-sub > a"
+);
+const headerMbPrevious = document.querySelectorAll(
+    ".header-mobile__submenu-nav-prev,.header-mobile__sub-submenu-list-prev"
+);
+const toggleMenu = document.querySelector(".header-mobile__toggle");
+const headerPopup = document.querySelector(".header-mobile__nav");
 
-                    item.classList.add("active");
-                    subMenu.classList.add("active");
-                }
-            });
-            const closeBtn = subMenu.querySelector(".header__submenu-close");
-            if (closeBtn) {
-                closeBtn.addEventListener("click", () => {
-                    subMenu.classList.remove("active");
-                    item.classList.remove("active");
-                });
-            }
-        });
-    }
-    handleMouseleave() {
-        Array.from(this.headerSubmenus).forEach((submenu) => {
-            submenu.addEventListener("mouseleave", () => {
-                submenu.classList.remove("active");
-                Array.from(this.headerItems).forEach((el) => {
-                    el.classList.remove("active");
-                });
-            });
-        });
-    }
+if (toggleMenu) {
+    toggleMenu.addEventListener("click", (e) => {
+        e.preventDefault();
+        headerPopup.classList.toggle("active");
+        toggleMenu.classList.toggle("active");
+        if (headerPopup.classList.contains("active")) {
+            document.body.style.overflow = "hidden";
+        } else {
+            document.body.style.overflow = null;
+            // Reset tất cả submenu về trạng thái ban đầu khi đóng menu
+            resetAllSubmenus();
+        }
+    });
 }
 
-const handleMenuHover = new HandleMenuHover();
-handleMenuHover.init();
-
-class HandleMenuTabs {
-    constructor() {
-        this.megaMenuTabs = document.getElementsByClassName(
-            "header__submenu-left-link"
-        );
-        this.megaMenuTabContent = document.querySelector(
-            ".header__submenu-right"
-        );
-    }
-    megaMenuReset() {
-        Array.from(this.megaMenuTabs).forEach((tab) => {
-            tab.classList.remove("active");
+if (headerMbToggleChildren) {
+    headerMbToggleChildren.forEach((item) => {
+        item.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            item.parentElement.classList.add("active");
         });
-    }
-    init() {
-        Array.from(this.megaMenuTabs).forEach((tab) => {
-            tab.addEventListener("click", (e) => {
-                e.preventDefault();
-                this.megaMenuReset();
-                tab.classList.add("active");
+    });
+}
+
+if (headerMbPrevious) {
+    headerMbPrevious.forEach((item) => {
+        item.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const parent = getClosestParent(item, ".active");
+            console.log(parent);
+            if (parent) {
+                parent.classList.remove("active");
+            }
+        });
+    });
+}
+
+// popup search
+document.addEventListener("DOMContentLoaded", () => {
+    const searchTrigger = document.querySelector("#trigger-search-header");
+    const searchPopup = document.querySelector(".popup-search");
+    const closeSearch = document.querySelector(".close-popup-search");
+    const submenu = document.querySelectorAll(".site-header__submenu");
+
+    if (submenu) {
+        submenu.forEach((item) => {
+            item.addEventListener("transitionend", (e) => {
+                console.log(e);
             });
         });
     }
-    async fetchData() {}
-}
-const handleMenuTabs = new HandleMenuTabs();
-handleMenuTabs.init();
 
-class HeaderMobileAccordion {
-    constructor() {}
+    if (searchTrigger && searchPopup && closeSearch) {
+        searchTrigger.addEventListener("click", (e) => {
+            e.preventDefault();
+            searchPopup.classList.add("active");
+            document.documentElement.style.overflow = "hidden";
+        });
 
-    init() {
-        this.headerMobile = document.querySelector(".header__menu-nav");
-        if (!this.headerMobile) return;
+        closeSearch.addEventListener("click", (e) => {
+            e.preventDefault();
+            searchPopup.classList.remove("active");
+            document.documentElement.style.overflow = null;
+        });
 
-        this.headerMobileBtns = Array.from(
-            this.headerMobile.getElementsByClassName("header__menu-item")
-        );
-
-        this.handleAccordion();
+        // Đóng popup khi click ra ngoài
+        document.addEventListener("click", (e) => {
+            if (
+                !searchPopup.contains(e.target) &&
+                !searchTrigger.contains(e.target)
+            ) {
+                searchPopup.classList.remove("active");
+                document.documentElement.style.overflow = null;
+            }
+        });
     }
 
-    handleAccordion() {
-        const btnDomMapping = {};
+    class SearchHandler {
+        constructor() {
+            this.input = document.querySelector(".popup-search__input > input");
+            this.submit = document.querySelector("#submit-search-header");
+            this.init();
+        }
 
-        this.headerMobileBtns.forEach((btn, index) => {
-            const headerMobileLink = btn.querySelector(".header__menu-link");
-            const headerMobileSubmenu = btn.querySelector(".header__sub-menu");
-            const headerMobileContent = btn.querySelector(
-                ".header__sub-menu-list"
-            );
+        init() {
+            if (this.input && this.submit) {
+                this.input.addEventListener("input", () => {
+                    this.submit.href =
+                        "/?s=" + encodeURIComponent(this.input.value);
+                });
 
-            // Chỉ xử lý nếu có submenu
-            if (headerMobileSubmenu && headerMobileContent) {
-                btnDomMapping[index] = {
-                    btn,
-                    headerMobileLink,
-                    headerMobileSubmenu,
-                    headerMobileContent,
-                };
-
-                btn.addEventListener("click", function (e) {
-                    e.preventDefault();
-
-                    const isActive = btn.classList.contains("active");
-
-                    // Đóng tất cả các menu trước khi mở menu mới
-                    Object.keys(btnDomMapping).forEach((key) => {
-                        const {
-                            btn,
-                            headerMobileLink,
-                            headerMobileSubmenu,
-                            headerMobileContent,
-                        } = btnDomMapping[key];
-
-                        btn.classList.remove("active");
-
-                        if (headerMobileLink) {
-                            headerMobileLink.classList.remove("active");
-                        }
-
-                        if (headerMobileSubmenu && headerMobileContent) {
-                            headerMobileSubmenu.style.maxHeight = null;
-                        }
-                    });
-
-                    // Nếu menu chưa mở, thì mở nó
-                    if (!isActive) {
-                        btn.classList.add("active");
-                        headerMobileLink.classList.add("active");
-                        headerMobileSubmenu.style.maxHeight =
-                            headerMobileContent.scrollHeight + "px";
+                // enter key event for search input
+                this.input.addEventListener("keydown", (event) => {
+                    if (event.key === "Enter") {
+                        event.preventDefault();
+                        this.submit.click();
                     }
                 });
+                this.generateRecommendList();
             }
-        });
+
+            const mostSearches = document.querySelectorAll(
+                ".recommend-list-most-searched .recommend-item"
+            );
+            mostSearches.forEach((item) => {
+                item.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    if (this.input) {
+                        this.input.value = item.textContent.trim();
+                        this.input.dispatchEvent(new Event("input"));
+                        this.submit.click();
+                    }
+                });
+            });
+        }
+
+        generateRecommendList() {
+            const recommendListContainer = document.querySelector(
+                ".recommend-list-history"
+            );
+            if (recommendListContainer) {
+                const history =
+                    JSON.parse(localStorage.getItem("search-history")) || [];
+                recommendListContainer.innerHTML = history
+                    .map(
+                        (
+                            item,
+                            idx
+                        ) => `<div class="recommend-item" data-index="${idx}">
+      <span class="recommend-text">${item}</span>
+      <svg class="recommend-remove" xmlns="http://www.w3.org/2000/svg" width="14" height="15" viewBox="0 0 14 15" fill="none">
+      <path d="M3.73464 11.7819L2.91797 10.9652L6.18464 7.69857L2.91797 4.4319L3.73464 3.61523L7.0013 6.8819L10.268 3.61523L11.0846 4.4319L7.81797 7.69857L11.0846 10.9652L10.268 11.7819L7.0013 8.51523L3.73464 11.7819Z" fill="#6B7280" />
+      </svg>
+    </div>`
+                    )
+                    .join("");
+
+                // Add event listeners for remove and select
+                recommendListContainer
+                    .querySelectorAll(".recommend-remove")
+                    .forEach((svg, idx) => {
+                        svg.addEventListener("click", (e) => {
+                            e.stopPropagation();
+                            const history =
+                                JSON.parse(
+                                    localStorage.getItem("search-history")
+                                ) || [];
+                            history.splice(idx, 1);
+                            localStorage.setItem(
+                                "search-history",
+                                JSON.stringify(history)
+                            );
+                            this.generateRecommendList();
+                        });
+                    });
+
+                recommendListContainer
+                    .querySelectorAll(".recommend-text")
+                    .forEach((span, idx) => {
+                        span.addEventListener("click", (e) => {
+                            e.stopPropagation();
+                            if (this.input) {
+                                this.input.value = span.textContent.trim();
+                                this.input.dispatchEvent(new Event("input"));
+                                this.submit.click();
+                            }
+                        });
+                    });
+            }
+        }
     }
-}
-
-const headerMobileAccordion = new HeaderMobileAccordion();
-headerMobileAccordion.init();
-const toggleMenu = document.querySelector(".header__nav-toggle");
-const headerMainNav = document.querySelector(".header__nav");
-const headerNav = document.querySelector(".header__menu-nav");
-const headerMenuClose = document.querySelector(".header__nav-toggle--close");
-toggleMenu &&
-    toggleMenu.addEventListener("click", () => {
-        document.documentElement.style.overflow = "hidden";
-        headerNav.classList.toggle("open");
-        headerMainNav.classList.toggle("open");
-    });
-
-headerMenuClose &&
-    headerMenuClose.addEventListener("click", () => {
-        document.documentElement.style.overflow = null;
-        headerNav.classList.remove("open");
-        headerMainNav.classList.remove("open");
-    });
+    window._SearchHandler = new SearchHandler();
+});

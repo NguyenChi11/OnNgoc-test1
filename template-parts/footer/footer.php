@@ -1,143 +1,134 @@
 <?php
-$image_thumb = wp_is_mobile() ? 314 : 124;
-$image_bg = 122;
-$icon_mail = 121;
-$icon_down = 117;
-$links = [
-    [
-        "title" => "CIRCUITS",
-        "children" => [
-            ["link" => "/circuit-incontournables", "title" => "Les incontournables"],
-            ["link" => "/circuit-famille", "title" => "Voyage en famille"],
-            ["link" => "/circuit-autrement", "title" => "Voyage autrement"],
-            ["link" => "/circuit-detente-plage", "title" => "Détente et plage"],
-            ["link" => "/circuit-hors-sentiers", "title" => "Hors des sentiers battus"],
-            ["link" => "/circuit-noces", "title" => "Voyage de noce"]
-        ]
-    ],
-    [
-        "title" => "DESTINATION",
-        "children" => [
-            ["link" => "/destination-hanoi", "title" => "Hanoi capitale"],
-            ["link" => "/destination-ninh-binh", "title" => "Ninh Binh"],
-            ["link" => "/destination-halong", "title" => "La baie d'Halong"],
-            ["link" => "/destination-hoi-an", "title" => "Hoi An"],
-            ["link" => "/destination-saigon", "title" => "Saigon"],
-            ["link" => "/destination-mekong", "title" => "Delta du Mékong"],
-            ["link" => "/destination-phu-quoc", "title" => "Phu Quoc"]
-        ]
-    ],
-    [
-        "title" => "CULTURE",
-        "children" => [
-            ["link" => "/culture-cuisine", "title" => "Cuisine vietnamienne"],
-            ["link" => "/culture-croyance", "title" => "Croyance"],
-            ["link" => "/culture-contes-legendes", "title" => "Contes et légendes"],
-            ["link" => "/culture-vietnamiens", "title" => "Les Vietnamiens"],
-            ["link" => "/culture-habits", "title" => "Habits traditionnaux"]
-        ]
-    ]
-];
-$contact = [
-    "title" => "CONTACT",
-    "children" => [
-        ["link" => "tel:+ 84 32 9111 811 ", "title" => "+ 84 32 9111 811 ", "icon" => 118],
-        ["link" => "mailto:horizonvietnam@gmail.com", "title" => "@horizonvietnam@gmail.com", "icon" => 125],
-        ["link" => "/", "title" => "9è étage, bâtiment An Phu, 24 Hoang Quoc Viet, Cau Giay, Hanoi", "icon" => 119],
-    ]
-];
+$logo_ft = get_field('logo_ft', 'option');
+$title_ft = get_field('title_ft', 'option');
+$sub_title_ft = get_field('sub_title_ft', 'option');
+
+$title_about_ft = get_field('title_about_ft', 'option');
+$list_pages_1 = get_field('list_pages_1', 'option');
+$btn_about = get_field('btn_about', 'option');
+
+$title_pl_ft = get_field('title_pl_ft', 'option');
+$list_pages_2 = get_field('list_pages_2', 'option');
+$title_contact_ft = get_field('title_contact_ft', 'option');
+$list_socials_ft = get_field('list_socials_ft', 'option');
+
+$subtitle_address_ft = get_field('subtitle_address_ft', 'option');
+$title_address_ft = get_field('title_address_ft', 'option');
+$address_ft = get_field('address_ft', 'option');
+
+$phone_number_ft = get_field('phone_number_ft', 'option');
+$email_ft = get_field('email_ft', 'option');
+
+$title_time_ft = get_field('title_time_ft', 'option');
+$time_list = get_field('time_list', 'option');
+$background_id = (is_page_template('page-course.php') ||
+    is_page_template('extends-page.php') ||
+    is_tax('categories-extends') ||
+    is_tax('category-course') ||
+    is_singular('course')) ? 2483 : 57;
 ?>
-<footer class="footer <?php
-            if (!is_home() && !is_front_page()) {
-                echo 'footer--different-page';
-            } else {
-                echo 'footer--home-page';
-            }
-            ?>">
-    <div class="footer-thumnail">
-        <div class="footer-thumnail__overlay"></div>
-        <div class="footer-horizon">
-            <?php
-            if (!is_home() && !is_front_page()) {
-                get_template_part('template-parts/front-page/section-travel-review/index');
-            }
-            ?>
-        </div>
-        <div class="footer-form">
-            <h2>Inscrivez-vous à notre <strong>newsletter</strong></h2>
-            <div class="form">
-                <?php echo do_shortcode('[contact-form-7 id="89f4955" title="Footer form"]'); ?>
+<footer class="footer">
+    <?= wp_get_attachment_image(501, 'full', false, ['class' => 'background__mb']) ?>
+    <?= wp_get_attachment_image($background_id, 'full', false, ['class' => 'background']) ?>
+    <div class="container">
+        <div class="container__top">
+            <div class="column__top__left">
+                <?= wp_get_attachment_image($logo_ft, 'full', false) ?>
+                <p class="desc">
+                    <?= $title_ft ?>
+                </p>
+                <p class="sub__desc">
+                    <?= esc_html($sub_title_ft) ?>
+                </p>
             </div>
-            <div class="messages-form"></div>
-        </div>
-
-        <?= wp_get_attachment_image($image_thumb, 'full', false, [
-            'class' => 'footer-thumnail__img',
-        ]) ?>
-    </div>
-    <div class="footer-body">
-        <?= wp_get_attachment_image($image_bg, 'full', false, [
-            'class' => 'footer-background',
-        ]) ?>
-        <div class="line-vertical"></div>
-        <div class="line-horizontal"></div>
-        <div class="line-vertical--small"></div>
-        <div class="footer-body__logo">
-            <a href="/">
-                <?= wp_get_attachment_image(120, 'full', false, [
-                    'class' => 'footer-logo',
-                ]) ?>
-            </a>
-            <p>Horizon dévoile l’infini des possibles : chaque voyage sculpte votre âme au gré des merveilles du monde.
-            </p>
-        </div>
-        <div class="footer-body__content">
-            <div class="footer-body__links--item">
-                <?php foreach ($links as $link): ?>
-                    <div class="footer-body__links--group acordion">
-                        <div class="footer-body__links--item__title">
-                            <span><?= $link["title"] ?></span>
-                            <?= wp_get_attachment_image($icon_down, 'full', false, [
-                                'class' => 'footer-body__links--item__title__icon',
-                            ]) ?>
-                        </div>
-                        <ul class="footer-body__links--item__list">
-                            <?php foreach ($link["children"] as $child): ?>
-                                <li class="footer-body__links--item__list__item">
-                                    <a href="<?= $child["link"] ?>"><?= $child["title"] ?></a>
-                                </li>
-                            <?php endforeach; ?>
-                        </ul>
-                    </div>
-                <?php endforeach; ?>
-
-                <?php if (!empty($contact)): ?>
-                    <div class="footer-body__links--group">
-                        <div class="footer-body__links--item__title"><?= $contact["title"] ?> </div>
-                        <ul class="footer-body__links--item__list">
-                            <?php foreach ($contact["children"] as $item): ?>
-                                <li class="footer-body__links--item__list__item">
-                                    <a href="<?= $item["link"] ?>">
-                                        <?= wp_get_attachment_image($item["icon"], 'full', false, []) ?>
-                                        <?= $item["title"] ?>
-                                    </a>
-                                </li>
-                            <?php endforeach; ?>
-                        </ul>
-                    </div>
-                <?php endif; ?>
-            </div>
-            <div class="footer-body__social">
-                <div class="footer-body__social__title">Follow Us</div>
-                <div class="footer-body__social__list">
-                    <a href="">Facebook</a>
-                    <a href="">Youtube</a>
-                    <a href="">Instagram</a>
+            <div class="column__top__mid">
+                <p class="title"><?= $title_about_ft ?></p>
+                <div>
+                    <?php if (!empty($list_pages_1) && is_array($list_pages_1)): ?>
+                        <?php foreach ($list_pages_1 as $item): ?>
+                            <a href="<?= esc_html($item['page']['url']) ?>"
+                                class="cloumn__item"><?= esc_html($item['page']['title']) ?></a>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
                 </div>
-                <span>© 2025 Horizon Vietnam Travel</span>
+                <a href="<?= $btn_about['url'] ?>" target="<?= $btn_about['target'] ?>"
+                    class="main-banner__button btn-question">
+                    <span class="main-banner__button-text"><?= $btn_about['title'] ?></span>
+                    <span class="main-banner__button-icon"><img width="43" height="44"
+                            src="https://onngocbeuvinvi.edu.vn/wp-content/uploads/2025/05/Frame-1618872316-white.svg"
+                            class="attachment-thumbnail size-thumbnail" alt="" decoding="async"></span>
+                </a>
+            </div>
+
+            <div class="column__top__right">
+                <p class="title"><?= esc_html($title_pl_ft) ?></p>
+                <?php if (!empty($list_pages_2) && is_array($list_pages_2)): ?>
+                    <?php foreach ($list_pages_2 as $item): ?>
+                        <a href="<?= esc_html($item['page']['url']) ?>"
+                            class="cloumn__item"><?= esc_html($item['page']['title']) ?></a>
+                    <?php endforeach; ?>
+                <?php endif; ?>
+
+                <p class="social__title">
+                    <?= esc_html($title_contact_ft) ?>
+                </p>
+                <div class="list__socials">
+                    <?php if (!empty($list_socials_ft) && is_array($list_socials_ft)): ?>
+                        <?php foreach ($list_socials_ft as $item): ?>
+                            <a href="<?= esc_html($item['link']['url']) ?>" class="social__item">
+                                <?= wp_get_attachment_image($item['icon'], 'full', false) ?>
+                            </a>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </div>
             </div>
         </div>
 
+        <div class="container__bottom">
+            <div class="column__bottom__left">
+                <div>
+                    <img src="/wp-content/uploads/2025/05/location.svg" alt="" class="icon">
+                    <p class="sub__title">
+                        <?= esc_html($subtitle_address_ft) ?>
+                    </p>
+                </div>
+                <p class="title"><?= esc_html($title_address_ft) ?></p>
+                <p class="desc"><?= esc_html($address_ft) ?></p>
+            </div>
+            <div class="column__bottom__mid">
+                <div>
+                    <img src="/wp-content/uploads/2025/05/call.svg" alt="" class="icon">
+                    <p class="sub__title">
+                        Hotline
+                    </p>
+                </div>
+                <a href="telto:<?= esc_html($phone_number_ft) ?>" class="phone"><?= esc_html($phone_number_ft) ?></a>
+                <div>
+                    <img src="/wp-content/uploads/2025/05/Frame-2147259658.svg" alt="" class="icon">
+                    <p class="sub__title">
+                        EMAIL
+                    </p>
+                </div>
+                <a href="mailto:<?= esc_html($email_ft) ?>" class="email"><?= esc_html($email_ft) ?></a>
+            </div>
+            <div class="column__bottom__right">
+                <p class="title"><?= esc_html($title_time_ft) ?></p>
+                <?php if (!empty($time_list) && is_array($time_list)): ?>
+                    <?php foreach ($time_list as $item): ?>
+                        <div class="time">
+                            <p><?= esc_html($item['day']) ?></p> <span><?= esc_html($item['time']) ?></span>
+                        </div>
+                    <?php endforeach; ?>
+                <?php endif; ?>
 
+            </div>
+        </div>
+        <div class="container__copyright">
+            <p class="copyright">
+                <?= wp_get_attachment_image(2479, 'full', false) ?>
+            </p>
+            <a class="design" href="http://okhub.vn/" target="_blank">©2025 Ôn Ngọc BeU
+                <?= IS_MOBILE ? '<br>' : ' - ' ?> Designed by OKHub</a>
+        </div>
     </div>
 </footer>

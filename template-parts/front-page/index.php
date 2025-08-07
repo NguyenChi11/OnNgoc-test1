@@ -1,20 +1,18 @@
 <?php
-$_BACKGROUND_IMAGE = 33;
-if (!wp_is_mobile()):
-?>
-    <div class="page-background">
-        <?= wp_get_attachment_image($_BACKGROUND_IMAGE, 'full') ?>
+get_template_part('template-parts/front-page/section-banner/index'); ?>
+<section class="about-mission">
+    <?php
+    get_template_part('template-parts/front-page/section-about-us/index');
+    ?>
+    <div class="about-us__container__deco">
+        <?= wp_get_attachment_image(wp_is_mobile() ? 321 : 187, 'full'); ?>
     </div>
+    <?php
+    get_template_part('template-parts/front-page/section-su-menh/index');
+    ?>
+</section>
 <?php
-endif;
-get_template_part('template-parts/front-page/section-banner/index');
-get_template_part('template-parts/front-page/section-horizon-vietnam/index');
-get_template_part('template-parts/front-page/section-about-us/index');
-get_template_part('template-parts/front-page/section-customized-trip/index');
-get_template_part('template-parts/front-page/section-discover/index');
-get_template_part('template-parts/front-page/section-starts-with/index');
-get_template_part('template-parts/front-page/section-humanitarian-projects/index');
-get_template_part('template-parts/front-page/section-testimonials/index');
-get_template_part('template-parts/front-page/section-testimonials-2nd/index');
-get_template_part('template-parts/front-page/section-travel-review/index');
-get_template_part('template-parts/front-page/section-faqs/index');
+get_template_part('template-parts/front-page/section-giao-an/index');
+get_template_part('template-parts/front-page/section-co-so/index');
+get_template_part('template-parts/front-page/section-chinh-phuc/index');
+get_template_part('template-parts/front-page/section-news/index');
